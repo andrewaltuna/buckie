@@ -40,13 +40,8 @@ class BudgetBreakdownChart extends StatelessWidget {
                 budget: budget,
               ),
               style: AppTextStyles.titleMedium.copyWith(
-                color: budget > 0
-                    ? Color.lerp(
-                        AppColors.fontPrimary,
-                        AppColors.fontWarning,
-                        (expense / budget).clamp(0, 1),
-                      )
-                    : AppColors.fontDisabled,
+                color:
+                    budget > 0 ? AppColors.fontPrimary : AppColors.fontDisabled,
               ),
             ),
             _PieChart(

@@ -3,11 +3,17 @@ import 'package:expense_tracker/feature/transactions/data/model/entity/transacti
 import 'package:expense_tracker/feature/transactions/data/model/input/create_transaction_input.dart';
 import 'package:expense_tracker/feature/transactions/data/model/input/update_transaction_input.dart';
 import 'package:expense_tracker/feature/transactions/data/model/transaction_typedefs.dart';
+import 'package:flutter/material.dart';
 
 abstract interface class TransactionRepositoryInterface {
   Stream<TransactionStreamOutput> get transactionsStream;
 
-  Future<List<Transaction>> getTransactions({TransactionMonth? month});
+  Future<List<Transaction>> getTransactions({
+    TransactionMonth? month,
+    int? limit,
+  });
+
+  Future<List<Transaction>> getTransactionsByDateRange(DateTimeRange dateRange);
 
   Future<Transaction> getTransaction(int id);
 

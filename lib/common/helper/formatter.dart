@@ -10,6 +10,13 @@ class Formatter {
     ).format(num);
   }
 
+  static String decimal(num num, {int decimalDigits = 2}) {
+    return NumberFormat.currency(
+      symbol: '',
+      decimalDigits: decimalDigits,
+    ).format(num);
+  }
+
   static String date(
     DateTime date, {
     bool includeMonth = true,

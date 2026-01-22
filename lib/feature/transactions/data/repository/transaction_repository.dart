@@ -5,6 +5,7 @@ import 'package:expense_tracker/feature/transactions/data/model/input/create_tra
 import 'package:expense_tracker/feature/transactions/data/model/input/update_transaction_input.dart';
 import 'package:expense_tracker/feature/transactions/data/model/transaction_typedefs.dart';
 import 'package:expense_tracker/feature/transactions/data/repository/transaction_repository_interface.dart';
+import 'package:flutter/material.dart';
 
 class TransactionRepository implements TransactionRepositoryInterface {
   const TransactionRepository(this._localSource);
@@ -31,8 +32,18 @@ class TransactionRepository implements TransactionRepositoryInterface {
   }
 
   @override
-  Future<List<Transaction>> getTransactions({TransactionMonth? month}) {
-    return _localSource.getTransactions(month: month);
+  Future<List<Transaction>> getTransactions({
+    TransactionMonth? month,
+    int? limit,
+  }) {
+    return _localSource.getTransactions(month: month, limit: limit);
+  }
+
+  @override
+  Future<List<Transaction>> getTransactionsByDateRange(
+    DateTimeRange dateRange,
+  ) {
+    return _localSource.getTransactionsByDateRange(dateRange);
   }
 
   @override

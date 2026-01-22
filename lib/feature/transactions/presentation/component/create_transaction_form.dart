@@ -4,6 +4,7 @@ import 'package:expense_tracker/common/enum/button_state.dart';
 import 'package:expense_tracker/common/helper/formatter.dart';
 import 'package:expense_tracker/common/helper/haptic_feedback_helper.dart';
 import 'package:expense_tracker/common/helper/input_formatter.dart';
+import 'package:expense_tracker/common/theme/app_theme_data.dart';
 import 'package:expense_tracker/common/theme/typography/app_text_styles.dart';
 import 'package:expense_tracker/feature/categories/data/model/entity/category_details.dart';
 import 'package:expense_tracker/feature/categories/presentation/helper/category_helper.dart';
@@ -105,6 +106,10 @@ class _Form extends HookWidget {
       initialDate: DateTime.now(),
       firstDate: DateTime(currentDate.year - 10),
       lastDate: DateTime(currentDate.year + 10),
+      builder: (_, child) => Theme(
+        data: AppThemeData.of(context).datePicker,
+        child: child!,
+      ),
     );
 
     if (date == null) return;

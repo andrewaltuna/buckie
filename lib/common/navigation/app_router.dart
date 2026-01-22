@@ -2,6 +2,7 @@ import 'package:expense_tracker/common/global/authenticated_view_models.dart';
 import 'package:expense_tracker/common/helper/navigation_helper.dart';
 import 'package:expense_tracker/feature/account/presentation/screen/login_screen.dart';
 import 'package:expense_tracker/feature/account/presentation/screen/registration_screen.dart';
+import 'package:expense_tracker/feature/analytics/presentation/screen/analytics_screen.dart';
 import 'package:expense_tracker/feature/categories/data/model/entity/category_details.dart';
 import 'package:expense_tracker/feature/categories/presentation/screen/categories_screen.dart';
 import 'package:expense_tracker/feature/categories/presentation/screen/create_category_screen.dart';
@@ -80,6 +81,17 @@ class AppNavigation {
             ),
           ),
 
+          // Analytics Routes
+          GoRoute(
+            name: AnalyticsScreen.routeName,
+            path: AnalyticsScreen.routePath,
+            pageBuilder: (_, state) =>
+                NavigationHelper.pageWithDefaultTransition(
+              state: state,
+              child: const AnalyticsScreen(),
+            ),
+          ),
+
           // Category Routes
           GoRoute(
             name: CategoriesScreen.routeName,
@@ -94,7 +106,7 @@ class AppNavigation {
             name: CreateCategoryScreen.routeName,
             path: CreateCategoryScreen.routePath,
             pageBuilder: (context, state) =>
-                NavigationHelper.pageWithDefaultTransition(
+                NavigationHelper.pageWithSlidingTransition(
               state: state,
               child: const CreateCategoryScreen(),
             ),
@@ -103,7 +115,7 @@ class AppNavigation {
             name: UpdateCategoryScreen.routeName,
             path: UpdateCategoryScreen.routePath,
             pageBuilder: (context, state) =>
-                NavigationHelper.pageWithDefaultTransition(
+                NavigationHelper.pageWithSlidingTransition(
               state: state,
               child: UpdateCategoryScreen(
                 category: state.extra! as CategoryDetails,
@@ -125,7 +137,7 @@ class AppNavigation {
             name: CreateTransactionScreen.routeName,
             path: CreateTransactionScreen.routePath,
             pageBuilder: (context, state) =>
-                NavigationHelper.pageWithDefaultTransition(
+                NavigationHelper.pageWithSlidingTransition(
               state: state,
               child: const CreateTransactionScreen(),
             ),
@@ -134,7 +146,7 @@ class AppNavigation {
             name: UpdateTransactionScreen.routeName,
             path: UpdateTransactionScreen.routePath,
             pageBuilder: (context, state) =>
-                NavigationHelper.pageWithDefaultTransition(
+                NavigationHelper.pageWithSlidingTransition(
               state: state,
               child: UpdateTransactionScreen(
                 transaction: state.extra! as Transaction,

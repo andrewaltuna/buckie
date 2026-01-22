@@ -13,6 +13,7 @@ const _kCircularPadding = 12.0;
 const _kNavigationItems = [
   NavigationItemType.dashboard,
   // NavigationItemType.categories,
+  NavigationItemType.analytics,
   NavigationItemType.create,
   NavigationItemType.transactions,
   // NavigationItemType.settings,

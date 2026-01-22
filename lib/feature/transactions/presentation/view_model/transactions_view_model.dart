@@ -82,7 +82,7 @@ class TransactionsViewModel extends Bloc<TransactionsEvent, TransactionsState> {
         _repository.getTransactions(
           month: event.month,
         ),
-        if (event.fetchRecents) _repository.getTransactions(),
+        if (event.fetchRecents) _repository.getTransactions(limit: 10),
       ]);
 
       final transactions = result.elementAt(0);

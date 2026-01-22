@@ -89,8 +89,10 @@ class _Content extends HookWidget {
               child: DashboardDrawer(
                 maxHeight: constraints.maxHeight,
                 categories: categories,
-                transactions: recentTransactions,
+                recentTransactions: recentTransactions,
                 expense: expense,
+                budget: budget,
+                transactionMonth: month!,
               ),
             ),
           ],

@@ -7,6 +7,7 @@ import 'package:expense_tracker/feature/transactions/data/model/entity/transacti
 import 'package:expense_tracker/feature/transactions/data/model/input/create_transaction_input.dart';
 import 'package:expense_tracker/feature/transactions/data/model/input/update_transaction_input.dart';
 import 'package:expense_tracker/feature/transactions/data/model/transaction_typedefs.dart';
+import 'package:flutter/material.dart';
 import 'package:sqflite/sqflite.dart';
 
 class TransactionLocalSourceImpl implements TransactionLocalSource {
@@ -37,7 +38,10 @@ class TransactionLocalSourceImpl implements TransactionLocalSource {
   }
 
   @override
-  Future<List<t.Transaction>> getTransactions({TransactionMonth? month}) async {
+  Future<List<t.Transaction>> getTransactions({
+    TransactionMonth? month,
+    int? limit,
+  }) async {
     final List<Map<String, dynamic>> result;
 
     if (month != null) {
@@ -54,9 +58,32 @@ class TransactionLocalSourceImpl implements TransactionLocalSource {
       result = await _db.query(
         _transactionsTable,
         orderBy: 'date DESC, created_at DESC',
-        limit: 10,
+        limit: limit,
       );
     }
+
+    return List.generate(
+      result.length,
+      (i) => t.Transaction.fromJson(result[i]),
+    );
+  }
+
+  @override
+  Future<List<t.Transaction>> getTransactionsByDateRange(
+    DateTimeRange dateRange,
+  ) async {
+    final startDate = dateRange.start.toIso8601String();
+    final endDate = (dateRange.end
+            .add(const Duration(days: 1))
+            .subtract(const Duration(microseconds: 1)))
+        .toIso8601String();
+
+    final result = await _db.query(
+      _transactionsTable,
+      where: 'date >= ? AND date < ?',
+      whereArgs: [startDate, endDate],
+      orderBy: 'date DESC, created_at DESC',
+    );
 
     return List.generate(
       result.length,

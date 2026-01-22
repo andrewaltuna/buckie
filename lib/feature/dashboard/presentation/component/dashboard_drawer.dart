@@ -1,12 +1,15 @@
 import 'package:expense_tracker/common/extension/context_extension.dart';
+import 'package:expense_tracker/common/helper/date_helper.dart';
 import 'package:expense_tracker/common/theme/app_colors.dart';
 import 'package:expense_tracker/feature/categories/data/model/entity/category.dart';
 import 'package:expense_tracker/feature/dashboard/presentation/component/category_preview_card.dart';
+import 'package:expense_tracker/feature/dashboard/presentation/component/dashboard_analytics_card.dart';
 import 'package:expense_tracker/feature/dashboard/presentation/component/dashboard_section.dart';
 import 'package:expense_tracker/feature/dashboard/presentation/component/transaction_preview_card.dart';
 import 'package:expense_tracker/feature/dashboard/presentation/helper/dashboard_drawer_helper.dart';
 import 'package:expense_tracker/feature/dashboard/presentation/view_model/dashboard_drawer_view_model.dart';
 import 'package:expense_tracker/feature/transactions/data/model/entity/transaction.dart';
+import 'package:expense_tracker/feature/transactions/data/model/entity/transaction_month.dart';
 import 'package:expense_tracker/feature/transactions/presentation/component/transactions_empty_indicator.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -16,36 +19,58 @@ class DashboardDrawer extends StatelessWidget {
   const DashboardDrawer({
     required this.maxHeight,
     required this.categories,
-    required this.transactions,
+    required this.recentTransactions,
     required this.expense,
+    required this.budget,
+    required this.transactionMonth,
     super.key,
   });
 
   final double maxHeight;
   final List<Category> categories;
-  final List<Transaction> transactions;
+  final List<Transaction> recentTransactions;
   final double expense;
+  final double budget;
+  final TransactionMonth transactionMonth;
 
   @override
   Widget build(BuildContext context) {
+    final isCurrentMonth = DateHelper.isCurrentMonth(
+      transactionMonth.toDateTime(),
+    );
+    final isCurrentOrPrevMonth = isCurrentMonth ||
+        DateHelper.isPreviousMonth(
+          transactionMonth.toDateTime(),
+        );
+
+    final refDate = isCurrentMonth
+        ? DateTime.now()
+        : transactionMonth.toDateTime().copyWith(
+              day: DateHelper.daysInMonth(
+                transactionMonth.year,
+                transactionMonth.month,
+              ),
+            );
+
     return _DraggableDrawer(
       maxHeight: maxHeight,
-      child: transactions.isNotEmpty || categories.isNotEmpty
+      child: recentTransactions.isNotEmpty || categories.isNotEmpty
           ? ListView(
               physics: const BouncingScrollPhysics(),
               shrinkWrap: true,
               padding: const EdgeInsets.symmetric(horizontal: 20),
               children: [
-                if (categories.isNotEmpty) ...[
-                  _CategoriesSection(
-                    categories: categories,
+                if (isCurrentOrPrevMonth && expense > 0) ...[
+                  DashboardAnalyticsCard(
+                    budget: budget,
                     expense: expense,
+                    date: refDate,
                   ),
-                ],
-                if (transactions.isNotEmpty) ...[
                   if (categories.isNotEmpty) const SizedBox(height: 24),
+                ],
+                if (recentTransactions.isNotEmpty) ...[
                   _RecentTransactionsSection(
-                    transactions: transactions,
+                    transactions: recentTransactions,
                   ),
                 ],
                 SizedBox(

@@ -4,16 +4,16 @@ import 'package:go_router/go_router.dart';
 class NavigationHelper {
   const NavigationHelper._();
 
+  static const _transitionDuration = Duration(milliseconds: 150);
+
   static CustomTransitionPage pageWithDefaultTransition<T>({
     required GoRouterState state,
     required Widget child,
   }) {
-    const transitionDuration = Duration(milliseconds: 100);
-
     return CustomTransitionPage<T>(
       key: state.pageKey,
-      transitionDuration: transitionDuration,
-      reverseTransitionDuration: transitionDuration,
+      transitionDuration: _transitionDuration,
+      reverseTransitionDuration: _transitionDuration,
       transitionsBuilder: (context, animation, secondaryAnimation, child) =>
           FadeTransition(opacity: animation, child: child),
       child: child,
@@ -25,14 +25,18 @@ class NavigationHelper {
     required GoRouterState state,
     required Widget child,
   }) {
-    const transitionDuration = Duration(milliseconds: 100);
-
     return CustomTransitionPage<T>(
       key: state.pageKey,
-      transitionDuration: transitionDuration,
-      reverseTransitionDuration: transitionDuration,
+      transitionDuration: _transitionDuration,
+      reverseTransitionDuration: _transitionDuration,
       transitionsBuilder: (context, animation, secondaryAnimation, child) =>
-          FadeTransition(opacity: animation, child: child),
+          SlideTransition(
+        position: Tween<Offset>(
+          begin: const Offset(1.0, 0.0),
+          end: Offset.zero,
+        ).animate(animation),
+        child: child,
+      ),
       child: child,
     );
   }

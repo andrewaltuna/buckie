@@ -8,6 +8,7 @@ class MainScaffold extends StatelessWidget {
     required this.body,
     this.title,
     this.titleWidget,
+    this.actions,
     this.showAppBar = true,
     this.showBackButton = false,
     this.showNavBar = true,
@@ -20,6 +21,7 @@ class MainScaffold extends StatelessWidget {
   final Widget? titleWidget;
   final Widget body;
   final bool showAppBar;
+  final List<Widget>? actions;
   final bool showBackButton;
   final bool showNavBar;
   final bool resizeToAvoidBottomInset;
@@ -30,9 +32,11 @@ class MainScaffold extends StatelessWidget {
     return Scaffold(
       appBar: showAppBar
           ? AppBar(
-              elevation: 0,
+              elevation: 3,
               leadingWidth: 0,
-              surfaceTintColor: Colors.transparent,
+              surfaceTintColor: AppColors.widgetBackgroundPrimary,
+              shadowColor: Colors.black,
+              backgroundColor: AppColors.widgetBackgroundPrimary,
               title: Center(
                 child: Stack(
                   alignment: Alignment.center,
@@ -64,10 +68,17 @@ class MainScaffold extends StatelessWidget {
                           ],
                         ],
                       ),
+                    if (actions != null)
+                      Align(
+                        alignment: Alignment.centerRight,
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: actions!,
+                        ),
+                      ),
                   ],
                 ),
               ),
-              backgroundColor: AppColors.widgetBackgroundPrimary,
             )
           : null,
       floatingActionButton: floatingActionButton,
@@ -77,7 +88,8 @@ class MainScaffold extends StatelessWidget {
       resizeToAvoidBottomInset: resizeToAvoidBottomInset,
       body: SafeArea(
         bottom: !showNavBar,
-        child: Center(
+        child: Align(
+          alignment: Alignment.topCenter,
           child: body,
         ),
       ),
